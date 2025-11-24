@@ -1,29 +1,26 @@
 # Assignment 4
 
-# Install dependencies
+1. Build and Start the Server
 
-```bash
-uv sync
-
-# Train Energy-Based Model
-
-uv run python -m app.train_energy
-
-# Train Diffusion Model
-
-uv run python -m app.train_diffusion
-
-# Run the API
-
-uv run uvicorn app.api:app --reload
+docker compose up --build -d
 
 
-Then open:
+2. Generate Images
 
-Health check: http://127.0.0.1:8000/health
+Once the container is running:
 
-Docs: http://127.0.0.1:8000/docs
+Energy-Based Model
+http://localhost:8000/energy/generate.png
 
-Energy samples: http://127.0.0.1:8000/energy/generate.png
 
-Diffusion samples: http://127.0.0.1:8000/diffusion/generate.png
+Diffusion Model
+http://localhost:8000/diffusion/generate.png
+
+
+3. (Optional) Retraining Models
+
+If needed, training can be done inside the container:
+
+docker exec -it assignment4-cifar10 bash
+python -m app.train_energy
+python -m app.train_diffusion
